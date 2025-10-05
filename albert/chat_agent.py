@@ -10,8 +10,8 @@ import re as regex
 from typing import Optional, List, Dict, Any, Tuple, Union
 
 
-class CodingAgent(BaseAgent):
-    """A coding agent that uses OpenAI as its LLM."""
+class ChatAgent(BaseAgent):
+    """A chat agent that uses OpenAI as its LLM."""
     def __init__(
         self,
         name: str,
@@ -37,7 +37,7 @@ class CodingAgent(BaseAgent):
         llm: "LLM",
         init_msg: Optional[Message] = None,
         tools: list[Tool] = None,
-    ) -> "CodingAgent":
+    ) -> "ChatAgent":
         agent = cls(name, user, llm, init_msg, tools)
         return agent
 
@@ -45,15 +45,11 @@ class CodingAgent(BaseAgent):
         """
         Main agent loop
         
-        Notes: run vs. step
-        Run distributes messages and designates their sources and destinations
-        Step is a single interactions based on a message that has a source and a destination
-
         """
-        print(f"Running CodingAgent: {self.name}")
+        print(f"Running ChatAgent: {self.name}")
         if init_msg is None:
             self.main_msg = Message.new_message("Initiating conversation.", src=Role.AGENT, dest=Role.USER)
-        # Implement the main logic for the coding agent here.
+        # Implement the main logic for the chat agent here.
         while True:
             self.main_msg = await self.get_user_response(self.main_msg) # Message is updated in place by default
             if self.main_msg.confirm_done():
@@ -128,7 +124,7 @@ class CodingAgent(BaseAgent):
             assert isinstance(subtask["description"], str)
             sub_agent_name = subtask["name"]
             sub_agent_description = subtask["description"]
-            sub_agent = CodingAgent.create_agent(
+            sub_agent = ChatAgent.create_agent(
                 name=sub_agent_name,
                 user=self.llm,
                 llm=self.llm,

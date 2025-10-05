@@ -1,11 +1,11 @@
-from albert.chat_agent import CodingAgent
+from albert.chat_agent import ChatAgent
 from albert.prompts import CLI
 from albert.built_in_tools.test_tools import append_file, read_file
 from albert.openai import OpenAI
 from albert.tools import Tool
 import asyncio
 
-agent = CodingAgent.create_agent(
+agent = ChatAgent.create_agent(
     name="TestAgent",
     user=CLI(),
     llm=OpenAI.create_llm(config_path="/mnt/c/Users/cck20/coding_agent/albert/albert/.env"),
