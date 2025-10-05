@@ -1,4 +1,4 @@
-from albert.coding_agent import CodingAgent
+from albert.chat_agent import CodingAgent
 from albert.prompts import CLI
 from albert.built_in_tools.test_tools import append_file, read_file
 from albert.openai import OpenAI

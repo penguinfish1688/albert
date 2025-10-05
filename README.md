@@ -1,31 +1,21 @@
 # Albert: Agentic Coding Framework
 
-Albert is a modular, agentic tool framework for building coding agents and developer automation tools.
+Albert is an asynchronous agentic tool framework that allows ChatGPT to split a task into smaller pieces and spawn new agents to solve them.
 
 ## Features
-- Modular agent architecture
-- Tool/plugin system for extensibility
-- Event-driven and interactive workflows
-- Designed for code generation, refactoring, and automation
+- Output is a function of tools and prompts provided. You don't manually create agents dependency like the way langgraph does, since the LLM will decide when to do so! 
 
 ## Getting Started
-1. Clone the repository
-2. Install dependencies (see below)
-3. Run the agent: `python -m albert.agent`
+1. Rename template_dot_env to .env and paste your API key there.
+2. Run `pip install openai`
+3. Run the agent: python example.py
 
 ## Project Structure
-- `agent.py`: Core agent logic
-- `tools/`: (planned) Tool and plugin modules
-- `README.md`: Project documentation
+- `chat_agent.py`: Core agent logic
+- `built_in_tools/`: (planned) Common tools and plugin modules
 
 ## Requirements
 - Python 3.8+
-
-## Roadmap
-- [ ] Core agent loop
-- [ ] Tool/plugin registration
-- [ ] CLI and API interface
-- [ ] Example tools
 
 ---
 
