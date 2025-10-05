@@ -1,0 +1,10 @@
+{
+    "tools": [
+        {
+            "name": MyFunc
+            "args": [arg1, arg2, ...]
+        }
+    ],
+    "message": /* reply from llm */
+
+}

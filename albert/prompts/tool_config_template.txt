@@ -1,0 +1,15 @@
+{
+    "tools": [
+        {
+            "function": "append_file(content: str)",
+            "description": "append a string to file",
+            "example": "append_file('Harry potter like to drink voldka....') # The paragraph is written into the file"
+        },
+        {
+            "function": "read_file() -> str",
+            "description": "read file",
+            "example": "read_file() # >> 'Harry potter...'"
+        }
+    ]
+
+}
